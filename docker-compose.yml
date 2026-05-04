@@ -1,0 +1,25 @@
+services:
+  website:
+    image: php:apache
+    depends_on:
+      - api
+    ports:
+      - "8071:8069"
+    volumes:
+      - ./website:/var/www/html
+    environment:
+      - USERNAME=test
+      - PASSWORD=test
+    networks:
+      - student_network
+  api:
+    image: api_image:v1
+    volumes:
+      - ./simple_api/student_age.json:/data/student_age.json
+    ports:
+      - "5000:5000"
+    networks:
+      - student_network
+networks:
+  student_network:
+ 
